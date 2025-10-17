@@ -23,28 +23,32 @@
     <form method="post" action="{% url 'signupPage' %}">
     {% csrf_token %}
     <div class="mb-4">
-        <input type="text" name="full_name" value="{{ form_data.full_name }}" placeholder="Full Name" class="w-full p-2 border {% if errors.full_name %}border-red-500{% elif form_data.full_name|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
-    </div>
-    <div class="mb-4">
-        <input type="email" name="email" value="{{ form_data.email }}" placeholder="Email" class="w-full p-2 border {% if errors.email %}border-red-500{% elif form_data.email|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
-    </div>
-    <div class="mb-4">
-       <input type="phone_number" name="phone_number"
-       placeholder="Phone Number"
-       value="{{ form_data.phone_number }}"
-       class="border p-2 w-full
-              {% if errors.phone_number %} border-red-500 {% else %} border-gray-300 {% endif %} placeholder:italic">
-    </div>
-    <div class="mb-4">
-        <input type="password" name="password" value="{{ form_data.password }}" placeholder="Password" class="w-full p-2 border {% if errors.password %}border-red-500{% elif form_data.password|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
-    </div>
-    <div class="mb-6">
-<input type="confirm_password" name="confirm_password"
-       placeholder="Confirm Password"
-       value="{{ form_data.confirm_password }}"
-       class="border p-2 rounded w-full
-              {% if errors.confirm_password %} border-red-500 {% else %} border-gray-300 {% endif %} placeholder:italic">
-    </div>
+  <input type="text" name="full_name" value="{{ form_data.full_name }}" placeholder="Full Name"
+         class="w-full p-2 border {% if errors.full_name %}border-red-500{% elif form_data.full_name|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+</div>
+
+<div class="mb-4">
+  <input type="email" name="email" value="{{ form_data.email }}" placeholder="Email"
+         class="w-full p-2 border {% if errors.email %}border-red-500{% elif form_data.email|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+</div>
+
+<div class="mb-4">
+  <input type="text" name="phone_number" value="{{ form_data.phone_number }}" placeholder="Phone Number"
+         class="w-full p-2 border {% if errors.phone_number %}border-red-500{% else %}border-gray-300{% endif %} placeholder:italic">
+</div>
+
+<div class="mb-4">
+  <input type="password" name="password" value="{{ form_data.password }}" placeholder="Password"
+         class="w-full p-2 border {% if errors.password %}border-red-500{% elif form_data.password|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+</div>
+
+<div class="mb-6">
+  <input type="password" name="confirm_password" value="{{ form_data.confirm_password }}" placeholder="Confirm Password"
+         class="w-full p-2 border border-gray-300 placeholder:italic
+                {% if errors.confirm_password %} !border-red-500 {% endif %}">
+</div>
+
+
     <button type="submit" class="w-full bg-teal-400 text-white p-2 rounded hover:bg-[#6a4c93]">
         SIGNUP
     </button>
