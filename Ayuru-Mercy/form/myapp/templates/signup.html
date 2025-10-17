@@ -29,13 +29,21 @@
         <input type="email" name="email" value="{{ form_data.email }}" placeholder="Email" class="w-full p-2 border {% if errors.email %}border-red-500{% elif form_data.email|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
     </div>
     <div class="mb-4">
-        <input type="tel" name="phone_number" value="{{ form_data.phone_number }}" placeholder="Phone Number" class="w-full p-2 border {% if errors.phone_number %}border-red-500{% elif form_data.phone_number|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+       <input type="phone_number" name="phone_number"
+       placeholder="Phone Number"
+       value="{{ form_data.phone_number }}"
+       class="border p-2 w-full
+              {% if errors.phone_number %} border-red-500 {% else %} border-gray-300 {% endif %} placeholder:italic">
     </div>
     <div class="mb-4">
         <input type="password" name="password" value="{{ form_data.password }}" placeholder="Password" class="w-full p-2 border {% if errors.password %}border-red-500{% elif form_data.password|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
     </div>
     <div class="mb-6">
-        <input type="password" name="confirm_password" value="{{ form_data.confirm_password }}" placeholder="Confirm Password" class="w-full p-2 border {% if errors.confirm_password %}border-red-500{% elif form_data.confirm_password|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+<input type="confirm_password" name="confirm_password"
+       placeholder="Confirm Password"
+       value="{{ form_data.confirm_password }}"
+       class="border p-2 rounded w-full
+              {% if errors.confirm_password %} border-red-500 {% else %} border-gray-300 {% endif %} placeholder:italic">
     </div>
     <button type="submit" class="w-full bg-teal-400 text-white p-2 rounded hover:bg-[#6a4c93]">
         SIGNUP
