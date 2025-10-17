@@ -8,35 +8,41 @@
   <style>
     body {
       font-family: 'Calibri', sans-serif;
-      background-color: white;
+      background-color: #f8f9fa;
     }
   </style>
 </head>
-<body class="min-h-screen bg-white flex items-center justify-center">
-  <div class="bg-white p-6 w-96">
+<body class="min-h-screen bg-[#f8f9fa] flex items-center justify-center">
+  <div class="bg-[#f8f9fa] p-6 w-96">
     <h2 class="text-2xl font-bold text-center mb-6">Signup</h2>
-    <form>
-      <div class="mb-4">
-        <input type="text" placeholder="Full Name" class="w-full p-2 border border-gray-300">
-      </div>
-      <div class="mb-4">
-        <input type="email" placeholder="Email" class="w-full p-2 border border-gray-300">
-      </div>
-      <div class="mb-4">
-        <input type="tel" placeholder="Phone Number" class="w-full p-2 border border-gray-300">
-      </div>
-      <div class="mb-4">
-        <input type="password" placeholder="Password" class="w-full p-2 border border-gray-300">
-      </div>
-      <div class="mb-6">
-        <input type="password" placeholder="Confirm Password" class="w-full p-2 border border-gray-300">
-      </div>
-      <button type="submit" class="w-full bg-teal-400 text-white p-2 rounded hover:bg-[#6a4c93]">
+    {% if messages %}
+      {% for message in messages %}
+        <p class="text-green-500 text-center mt-4">{{ message }}</p> <!-- Success message in green -->
+      {% endfor %}
+    {% endif %}
+    <form method="post" action="{% url 'signupPage' %}">
+    {% csrf_token %}
+    <div class="mb-4">
+        <input type="text" name="full_name" value="{{ form_data.full_name }}" placeholder="Full Name" class="w-full p-2 border {% if errors.full_name %}border-red-500{% elif form_data.full_name|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+    </div>
+    <div class="mb-4">
+        <input type="email" name="email" value="{{ form_data.email }}" placeholder="Email" class="w-full p-2 border {% if errors.email %}border-red-500{% elif form_data.email|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+    </div>
+    <div class="mb-4">
+        <input type="tel" name="phone_number" value="{{ form_data.phone_number }}" placeholder="Phone Number" class="w-full p-2 border {% if errors.phone_number %}border-red-500{% elif form_data.phone_number|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+    </div>
+    <div class="mb-4">
+        <input type="password" name="password" value="{{ form_data.password }}" placeholder="Password" class="w-full p-2 border {% if errors.password %}border-red-500{% elif form_data.password|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+    </div>
+    <div class="mb-6">
+        <input type="password" name="confirm_password" value="{{ form_data.confirm_password }}" placeholder="Confirm Password" class="w-full p-2 border {% if errors.confirm_password %}border-red-500{% elif form_data.confirm_password|length > 0 %}border-blue-500{% else %}border-gray-300{% endif %} placeholder:italic">
+    </div>
+    <button type="submit" class="w-full bg-teal-400 text-white p-2 rounded hover:bg-[#6a4c93]">
         SIGNUP
-      </button>
-    </form>
+    </button>
+</form>
     <p class="text-center text-gray-500 mt-4">
-      Have an account? <a href="#" class="text-blue-500">Login</a>
+      Have an account? <a href="{% url 'loginPage' %}" class="text-blue-500">Login</a>
     </p>
   </div>
 </body>

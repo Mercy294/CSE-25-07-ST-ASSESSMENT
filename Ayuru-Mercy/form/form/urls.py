@@ -21,5 +21,6 @@ from myapp import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.loginPage, name='loginPage'),
-    path('signup/', views.signupPage, name='signupPage')
+    path('signup/', views.signupPage, name='signupPage'),
+    path('success/', views.success, name='success')
 ]
