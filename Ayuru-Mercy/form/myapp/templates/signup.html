@@ -16,10 +16,14 @@
   <div class="bg-[#f8f9fa] p-6 w-96">
     <h2 class="text-2xl font-bold text-center mb-6">Signup</h2>
     {% if messages %}
-      {% for message in messages %}
-        <p class="text-green-500 text-center mt-4">{{ message }}</p> <!-- Success message in green -->
-      {% endfor %}
-    {% endif %}
+  {% for message in messages %}
+    <div class="bg-green-500 text-white px-4 py-2 mb-4 rounded flex justify-between items-center">
+      {{ message }}
+      <button onclick="this.parentElement.style.display='none'" class="font-bold ml-2">X</button>
+    </div>
+  {% endfor %}
+{% endif %}
+
     <form method="post" action="{% url 'signupPage' %}">
     {% csrf_token %}
     <div class="mb-4">

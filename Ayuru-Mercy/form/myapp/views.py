@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
+from django.contrib import messages
 
 
 def signupPage(request):
@@ -64,7 +65,7 @@ def loginPage(request):
         if not errors:
             user = authenticate(
                 request,
-                username=form_data["username"],  # email is stored as username
+                username=form_data["username"],
                 password=form_data["password"],
             )
             if user is not None:
@@ -73,6 +74,9 @@ def loginPage(request):
             else:
                 errors["username"] = True
                 errors["password"] = True
+            # Add this line
+            messages.success(request, "Account created successfully! – Login")
+            return redirect("signupPage")
 
     return render(request, "index.html", {"errors": errors, "form_data": form_data})
 
